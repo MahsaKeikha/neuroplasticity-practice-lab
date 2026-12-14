@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Journal · Practice Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f2;color:#163c35;font:16px/1.55 system-ui,sans-serif;--jade:#146554;--line:#d5e0d8;--muted:#50695f}
+main,header,footer{width:min(1120px,90%);margin:auto}header,.row,.controls,nav,.logo{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--line)}.logo{font-size:21px;font-weight:750;letter-spacing:-1px;color:#153c35;text-decoration:none}.logo svg{color:var(--jade)}a{color:var(--jade)}button,input,select,textarea{font:inherit;color:inherit}button,.button{cursor:pointer;background:transparent;border:1px solid #b9cec3;border-radius:11px;padding:11px 17px;font-weight:600;font-size:14px;text-decoration:none;display:inline-block}button:hover,.button:hover{background:#e2eee5;border-color:var(--jade)}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--jade);border-color:var(--jade);color:white}button.primary:hover{background:#0a4b40}button.plain{border:0;text-decoration:underline;text-underline-offset:4px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e47944;outline-offset:2px}
+.hero{display:grid;grid-template-columns:60% 40%;align-items:center;padding:32px 0;position:relative}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(44px,5.75vw,78px)/1.04 Georgia,serif;letter-spacing:-.05em}h1{margin:14px 0 18px}h1 em{color:var(--jade)}h2{font-size:clamp(30px,3.1vw,43px);margin:9px 0 14px}h3{font-size:17px}p{color:var(--muted);max-width:60ch}.hero p{font-size:17px;max-width:51ch}.eyebrow{font:700 11px/1.5 ui-monospace,monospace;letter-spacing:1.7px;text-transform:uppercase;color:var(--jade)}#art{width:100%;max-height:315px;display:block}
+.dashboard{display:grid;grid-template-columns:1.32fr 1fr;gap:20px}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.5vw,34px);min-width:0;overflow-wrap:anywhere}.focus{background:#103e36;color:#f6faf5;border:0;position:relative}.focus p{color:#c8ddd4}.focus .eyebrow{color:#95d9be}.focus .primary{background:#c7f0bf;color:#123c32;border-color:transparent}.focus .primary:hover{background:white}.focus button{border-color:#75958a}.focus button:hover{color:#123c32}.focus h2{margin-top:22px}.focus .row button{padding:6px 12px}.controls{flex-wrap:wrap;margin-top:20px}.tip{border-left:2px solid #f5ad7d;padding-left:14px;margin:24px 0;font-family:Georgia,serif;font-size:19px}.tip span{color:#ffd29d}#days{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:18px 0 14px}#days button{min-width:0;aspect-ratio:1;padding:0;border-radius:50%;font-size:13px;background:#f0f4ef;border:1px solid transparent}#days button.done{background:var(--jade);color:white}#days button.missed{background:#ffe6d6;color:#933b17}#days button[aria-pressed=true]{outline:2px solid #cf5c28;outline-offset:1px}#days button:hover{border-color:#27705b}.mini,footer{font-size:13px;color:var(--muted)}.ring{height:70px;width:70px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--jade) var(--progress),#e4eee6 0)}.ring b{background:white;border-radius:50%;width:58px;height:58px;display:grid;place-items:center}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--jade)}.legend span:nth-child(2):before{background:#ffc79e}.legend span:nth-child(3):before{background:#edf2eb;border:1px solid #ccd7ce}.divider{margin:20px 0;border-top:1px solid var(--line)}.section{margin-top:38px}.loops{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:12px 0 28px}.loops .panel{padding:22px;display:flex;flex-direction:column;align-items:start}.loops h3{margin:8px 0}.loops p{font-size:14px;margin-bottom:18px;flex:1}.loops svg{width:100%;height:65px;margin:0 0 16px}.loops .current{border-color:#47947d;box-shadow:0 0 0 1px #47947d}.loops button{width:100%}details{padding:18px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650}details p{margin:12px 0;max-width:86ch}footer{padding:28px 0 52px}
+dialog{border:none;border-radius:20px;width:min(570px,94%);padding:26px;max-height:90dvh;color:inherit}dialog::backdrop{background:#062d29a8}dialog .row button{font-size:18px;padding:4px 12px}label{display:block;margin-top:13px;font-weight:600;font-size:14px}input,textarea,select{display:block;width:100%;font-weight:400;border-radius:9px;padding:11px;margin:5px 0 0;border:1px solid #b9cec3;background:white;font-size:16px}textarea{resize:vertical}#storage{padding:14px 0;color:#933b17}#now{font-weight:500}#planText{white-space:pre-line}#feedback{color:var(--jade);font-weight:600}#metric{font-size:24px;font-weight:600}#timer{font:500 32px monospace}.warn{color:#97381b}body:has(dialog[open]){overflow:hidden}
+@media(max-width:900px){.dashboard{grid-template-columns:1fr}.hero{grid-template-columns:62% 38%}.loops{grid-template-columns:1fr}.loops svg{height:48px}.loops .panel{display:block}#days{max-width:520px}.hero p{font-size:15px}}
+@media(max-width:620px){header{padding:14px 0}nav{gap:3px}.logo{font-size:18px;gap:5px}.logo svg{width:26px}nav button,nav .button{font-size:12px;padding:9px}.hero{display:block;padding:30px 0 22px}.hero h1{font-size:11vw}.hero p{max-width:none}#art{position:absolute;right:-3%;top:2px;width:38%;height:158px}.hero h1{margin:14px 0 22px}#days{gap:5px}#days button{font-size:11px;min-height:23px}.dashboard{gap:13px}.row{gap:7px}.controls{gap:8px}.controls button{padding:11px 13px}.eyebrow{font-size:10px;letter-spacing:1.1px}dialog{padding:19px}.ring{flex-shrink:0}.focus .row button{padding:6px 10px}.legend{gap:9px}.hero .eyebrow{max-width:66%}}
+@media(max-width:395px){#art{top:13px;width:34%}.hero h1{font-size:10.5vw}#days{gap:4px}#days button{border-radius:7px}nav .button{border:0}.logo{font-size:16px}}
+@media(max-width:620px){.hero h1{font-size:9.3vw;letter-spacing:-.055em}#art{width:34%;right:-3%;top:11px}.hero p{padding-top:7px}.row .eyebrow{letter-spacing:.65px}}
+@media(max-width:365px){#art{width:30%;top:7px}.hero h1{font-size:9.6vw}.hero .eyebrow{font-size:9px}.panel{padding:17px}}
+</style></head>
+<body>
+<header><a class="logo" href="#"><svg viewBox="0 0 40 40" width="33" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 14L20 5L34 13V28L20 36L5 28Z M5 14L20 21L34 13M20 21V36M20 5V21L34 28M20 21L5 28"/><g fill="currentColor"><circle cx="5" cy="14" r="3"/><circle cx="34" cy="13" r="3"/><circle cx="20" cy="21" r="4"/><circle cx="20" cy="36" r="3"/></g></svg>Practice Lab</a><nav><a class="button" href="#learn">Research</a><button id="guide">How it works</button></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Practice journal &nbsp; / &nbsp; 30 days</div><h1>One cue.<br><em>A new response.</em></h1><p>Notice a pattern, choose a small replacement and try it for ten days. Then move to the next pattern at your own pace.</p></div>
+<svg id="art" viewBox="0 0 460 330" role="img" aria-label="An illustrated tree branching out of a seed, with paths of new growth under an orange sun"><defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffb368"/><stop offset="1" stop-color="#f27b47"/></linearGradient><linearGradient id="hill"><stop stop-color="#bedbc6"/><stop offset="1" stop-color="#86bdae"/></linearGradient></defs>
+<circle cx="241" cy="167" r="148" fill="#e6efe2"/><circle cx="241" cy="167" r="159" stroke="#9ab9a5" stroke-dasharray="1 6" fill="none"/><circle cx="317" cy="95" r="54" fill="url(#sun)"/>
+<path d="M33 274 Q102 180 204 235 T409 236 Q322 334 155 302Z" fill="url(#hill)"/><path d="M102 292 Q192 301 268 237 T443 241 Q368 319 247 315Z" fill="#408b77"/><g id="contours"></g><path d="M272 324Q147 303 235 287T238 251Q302 278 254 290T325 311Z" fill="#f8f8f2"/><g id="tree"></g></svg></section>
+<div id="storage" hidden></div>
+<div class="dashboard">
+<section class="panel focus"><div class="row"><span class="eyebrow" id="now"></span><div class="row"><button id="back" aria-label="Previous day">←</button><button id="forward" aria-label="Next day">→</button></div></div>
+<h2 id="headline"></h2><p id="planText"></p><div class="tip" id="cue"></div>
+<div id="practiceTools" hidden><div class="row"><span id="timer"></span><button id="clock">Start timer</button><button id="restart">Reset</button></div></div>
+<div class="controls"><button class="primary" id="act"></button><button id="secondary"></button></div></section>
+<section class="panel"><div class="row"><div><span class="eyebrow">Practice map</span><h2 id="total"></h2></div><div class="ring" id="ring"><b id="percent"></b></div></div><p id="summary" class="mini"></p><div id="days"></div><div class="legend"><span>Practiced</span><span>Skipped</span><span>Open</span></div><div class="divider"></div><div class="row"><div><div id="metric"></div><p id="metricLabel" class="mini"></p></div><button id="today">Today</button></div></section>
+</div>
+<section class="section"><div class="eyebrow">Your plan</div><h2>Three ten-day chapters</h2><div class="loops" id="loops"></div></section>
+<details id="learn"><summary>What is the science behind this?</summary><p>Repeating an action in a consistent context can make it feel more automatic. A useful plan names a cue and specifies what to do when it occurs. The reward you notice can help explain why a routine persists.</p><p>These ten-day chapters are a planning choice. Habit formation varies widely. The only measure here is whether you practiced the action that day. This journal cannot measure changes in your brain or assess or treat Alzheimer’s disease.</p><p><a href="https://doi.org/10.1038/427311a">Draganski and colleagues</a> used MRI to study changes following juggling practice. Their results cannot establish a biological effect for this journal.</p><p>Read <a href="https://doi.org/10.1002/ejsp.674">Lally et al. on everyday habit formation</a> and <a href="https://doi.org/10.1037/0003-066X.54.7.493">Gollwitzer on implementation intentions</a>. The format was inspired by <a href="https://x.com/basedlayer/status/2131991837200306507">this post</a> and <a href="https://x.com/alexeixbt/status/2086051211271196886">Alexei’s essay on neuroplasticity</a>.</p></details>
+<details><summary>Manage my journal</summary><p>Entries live in this browser on this device. They are not uploaded to GitHub or synchronized. Anyone with access to the same browser profile may be able to read them. Download a private backup before clearing browser data.</p><div class="controls"><button id="download">Export journal</button><button id="restore">Import backup</button><button id="clear" class="warn">Erase journal</button></div><input type="file" id="upload" accept=".json" hidden style="display:none"><p id="feedback" role="status"></p></details>
+</main>
+<footer>Practice Lab &nbsp; · &nbsp; <a href="https://github.com/MahsaKeikha/neuroplasticity-practice-lab">GitHub</a> &nbsp; · &nbsp; <a href="#learn">Research notes</a></footer>
+<dialog id="editor"><form id="form"><div class="row"><span class="eyebrow" id="chapter"></span><button type="button" id="cancel" aria-label="Close">×</button></div><h2>Map a pattern</h2><p class="mini">Use something you have actually noticed. Your notes stay in this browser. Keep the cue and choose a different response that could meet the same need.</p>
+<label>When did it happen? <textarea id="moment" required maxlength="350" rows="2" placeholder="Recall two recent moments, without identifying details."></textarea></label>
+<label>What triggered it?<input id="trigger" required maxlength="120" placeholder="When I sit down to write"></label>
+<label>What did you do automatically?<input id="old" required maxlength="120" placeholder="I checked messages"></label>
+<label>What was the payoff?<input id="reward" required maxlength="120" placeholder="A quick feeling of progress"></label>
+<label>What will you do instead?<input id="action" required maxlength="150" placeholder="Write the first sentence before opening messages"></label>
+<label>Minutes per practice<input id="minutes" required type="number" min="1" max="9" value="3"></label>
+<div class="controls"><button class="primary" type="submit">Save chapter</button><button id="sample" type="button">Fill example</button></div><p class="mini" id="editNote"></p></form></dialog>
+<dialog id="help"><div class="row"><span class="eyebrow">Quick guide</span><button id="closeHelp" aria-label="Close">×</button></div><h2>How to practice</h2><ol><li>Choose a chapter. Recall two times a pattern happened. The examples are fictional and editable.</li><li>Give the same cue a replacement action lasting one to nine minutes. Plan one chapter at a time or set up all three.</li><li>Day 1 starts when you save your first chapter. Select any day to preview it. When the cue happens, try the action once. Use the optional timer, then mark the day practiced or skipped.</li><li>Track one number per chapter, the number of days you practiced out of ten. Missed days can stay blank. Change an entry by selecting it again.</li></ol><p>Use the practice map to revisit earlier days. You can change the plan whenever you need to. Edits apply to the whole chapter.</p></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const key='practice-lab-v1'
+function empty(){return {start:null,loops:[null,null,null],days:Array(30).fill(0)}}
+const fields=['moment','trigger','old','reward','action','minutes']
+const examples=[
+ ['On Monday and Friday I opened my inbox instead of starting a draft.','I sit down to write','Check messages','Feel immediate progress','Write one sentence before opening messages',3],
+ ['Twice this week I kept scrolling after lunch while looking for a break.','I finish lunch','Scroll on my phone','Get a change of scenery','Take a short screen-free walk or look out the window',5],
+ ['On Tuesday and Thursday I reopened work at bedtime to avoid forgetting tasks.','I remember an unfinished task at night','Reopen work','Reassure myself I will remember','Write a one-line reminder and put it aside',2]
+]
+function dateNumber(d=new Date()){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
+function validated(x){
+ if(!x||!Array.isArray(x.loops)||x.loops.length!==3||!Array.isArray(x.days)||x.days.length!==30||!x.days.every(v=>[0,1,2].includes(v))||
+ !(x.start===null||Number.isInteger(x.start)&&x.start>0&&x.start<=dateNumber()+1))throw Error()
+ const clean=empty()
+ clean.start=x.start
+ clean.days=x.days.slice()
+ clean.loops=x.loops.map((o,i)=>{
+  if(o===null){if(x.days.slice(i*10,i*10+10).some(Boolean))throw Error();return null}
+  if(!x.start||!Number.isInteger(o.minutes)||o.minutes<1||o.minutes>9)throw Error()
+  const entry={minutes:o.minutes}
+  for(const f of fields.slice(0,-1)){
+   if(typeof o[f]!=='string'||!o[f].trim()||o[f].length>$(f).maxLength)throw Error()
+   entry[f]=o[f].trim()
+  }
+  return entry
+ })
+ return clean
+}
+let state=empty()
+function warning(msg){$('storage').hidden=false;$('storage').textContent=msg}
+try{const raw=localStorage.getItem(key);if(raw)state=validated(JSON.parse(raw))}catch{warning('Your saved journal could not be loaded. Export your changes before leaving this page.')}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));$('storage').hidden=true}
+ catch{warning('Storage unavailable. Changes are temporary. Export a backup before closing.')}
+}
+const today=()=>state.start===null?0:Math.max(0,Math.min(29,dateNumber()-state.start))
+let day=today(),editing=0,remaining=0,interval=null,until=0
+function stop(){clearInterval(interval);interval=null;$('clock').textContent=remaining?'Start timer':'Done';$('clock').disabled=!remaining}
+function showTime(){$('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function resetTimer(){remaining=(state.loops[Math.floor(day/10)]?.minutes||0)*60;stop();showTime()}
+$('restart').onclick=resetTimer
+$('clock').onclick=()=>{
+ if(interval){stop();$('clock').textContent='Resume';return}
+ until=Date.now()+remaining*1000
+ $('clock').textContent='Pause'
+ interval=setInterval(()=>{remaining=Math.max(0,Math.ceil((until-Date.now())/1000));showTime();if(!remaining)stop()},250)
+}
+function select(n){day=Math.max(0,Math.min(29,n));resetTimer();render()}
+$('back').onclick=()=>select(day-1)
+$('forward').onclick=()=>select(day+1)
+$('today').onclick=()=>select(today())
+const chapterCount=i=>state.days.slice(i*10,i*10+10).filter(n=>n===1).length
+function edit(i){
+ editing=i
+ $('chapter').textContent='Chapter '+(i+1)+' · Days '+(10*i+1)+'–'+(10*i+10)
+ $('form').reset()
+ for(const f of fields){$(f).setCustomValidity('');$(f).value=state.loops[i]?.[f]??(f==='minutes'?3:'')}
+ $('editNote').textContent=state.loops[i]?'Changes apply to the whole chapter. Existing check-ins stay in place.':'Examples are fictional. Replace them with your own observations.'
+ $('editor').showModal();$('editor').scrollTop=0
+}
+$('sample').onclick=()=>{
+ if(fields.slice(0,-1).some(f=>$(f).value)&&!confirm('Replace these form fields with a fictional example?'))return
+ fields.forEach((f,i)=>{$(f).value=examples[editing][i];$(f).setCustomValidity('')})
+ $('editNote').textContent='Fictional example loaded. Adapt it to your life before saving.'
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const entry={}
+ for(const f of fields){
+  if(!$(f).value.trim()){$(f).setCustomValidity('Add a short description.');$(f).reportValidity();return}
+  entry[f]=f==='minutes'?Number($(f).value):$(f).value.trim()
+ }
+ if(state.start===null)state.start=dateNumber()
+ state.loops[editing]=entry
+ save();$('editor').close()
+ select(Math.floor(day/10)===editing?day:editing*10)
+}
+fields.forEach(f=>$(f).oninput=()=>$(f).setCustomValidity(''))
+$('cancel').onclick=()=>$('editor').close()
+$('guide').onclick=()=>$('help').showModal()
+$('closeHelp').onclick=()=>$('help').close()
+function log(v){if(day>today()||!state.loops[Math.floor(day/10)])return;state.days[day]=state.days[day]===v?0:v;save();select(day)}
+function render(){
+ const i=Math.floor(day/10),loop=state.loops[i],status=state.days[day],future=day>today()
+ const count=state.days.filter(v=>v===1).length
+ $('now').textContent='Day '+(day+1)+' / 30 · '+(future?'Preview':status===1?'Practiced':status===2?'Skipped':'Chapter '+(i+1))
+ $('back').disabled=day===0;$('forward').disabled=day===29
+ $('headline').textContent=loop?loop.action:i===0?'Start with a moment': 'Choose your next habit'
+ $('planText').textContent=loop?'When '+loop.trigger+', try this for '+loop.minutes+' min.':'Recall two recent moments when you slipped into the same routine. What happened just before it, and what did you get out of it?'
+ $('cue').textContent=loop?'Usual response: '+loop.old+' · Payoff: '+loop.reward:'Example: After sitting down to write, try one sentence before checking messages.'
+ $('practiceTools').hidden=!loop||future
+ $('act').textContent=!loop?'Set up chapter '+(i+1):future?'Edit this chapter':status===1?'Undo practice':'Mark practiced ✓'
+ $('act').onclick=()=>!loop||future?edit(i):log(1)
+ $('secondary').textContent=!loop?'Try an example':future?'Go to today':status===2?'Undo skip':'Skip today'
+ $('secondary').onclick=()=>{if(!loop){edit(i);$('sample').click()}else if(future)select(today());else log(2)}
+ if(loop&&!future)$('secondary').textContent=status===2?'Undo skip':'Skip day'
+ $('total').textContent=count+' of 30 days'
+ const pct=Math.round(count/30*100)
+ $('percent').textContent=pct+'%';$('ring').style.setProperty('--progress',pct+'%')
+ $('summary').textContent=state.start===null?'Save a chapter to start your journal.':dateNumber()-state.start>=30?'Your 30 days are complete. Review what helped.':'Day '+(day+1)+' · '+new Date((state.start+day)*86400000).toLocaleDateString(undefined,{month:'long',day:'numeric',timeZone:'UTC'})
+ $('metric').textContent=chapterCount(i)+' / 10'
+ $('metricLabel').textContent='Days practiced in chapter '+(i+1)
+ $('today').textContent=state.start!==null&&dateNumber()-state.start>=30?'Last day':'Today'
+ $('days').replaceChildren()
+ state.days.forEach((v,n)=>{
+  const b=document.createElement('button')
+  b.textContent=n+1;b.className=['','done','missed'][v]
+  b.setAttribute('aria-label','Day '+(n+1)+', '+['open','practiced','skipped'][v])
+  b.setAttribute('aria-pressed',day===n)
+  b.onclick=()=>{select(n);$('days').children[n].focus({preventScroll:true})}
+  $('days').append(b)
+ })
+ $('loops').replaceChildren()
+ state.loops.forEach((o,j)=>{
+  const card=document.createElement('div')
+  card.className='panel'+(i===j?' current':'')
+  card.innerHTML='<svg viewBox="0 0 292 68" role="img" aria-label="Ten practice days"></svg><div class="eyebrow">Days '+(10*j+1)+' – '+(10*j+10)+'</div><h3></h3><p></p><button></button>'
+  card.querySelector('h3').textContent=o?o.action:'Chapter '+(j+1)
+  card.querySelector('p').textContent=o?'When '+o.trigger+' · '+chapterCount(j)+' of 10 days practiced':'Choose a cue and a response that takes less than ten minutes.'
+  const button=card.querySelector('button')
+  button.textContent=o?'Edit pattern':'Set up chapter';button.onclick=()=>edit(j)
+  const svg=card.querySelector('svg')
+  let line='',dots=''
+  for(let k=0;k<10;k++){
+   const x=14+29*k,y=35+19*Math.sin(.65*k+j*1.7),v=state.days[10*j+k]
+   line+=(k?' L':'M')+x+' '+y
+   dots+='<circle cx="'+x+'" cy="'+y+'" r="7" stroke="#27745f" fill="'+['#fff','#257761','#fac098'][v]+'"/>'
+  }
+  svg.innerHTML='<path d="'+line+'" stroke="#87b6a4" stroke-width="2" fill="none"/>'+dots
+  $('loops').append(card)
+ })
+}
+$('download').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}))
+ a.download='practice-journal-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('restore').onclick=()=>$('upload').click()
+$('upload').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ try{
+  if(file.size>64000)throw Error()
+  const imported=validated(JSON.parse(await file.text()))
+  if(confirm('Replace this device’s journal with the selected backup?')){state=imported;save();select(today());$('feedback').textContent='Backup loaded.'}
+ }catch{$('feedback').textContent='That file is not a valid journal backup. Your journal is unchanged.'}
+ e.target.value=''
+}
+$('clear').onclick=()=>{
+ if(confirm('Erase all patterns and check-ins in this browser? Export a backup first if needed.')){
+  state=empty();save();select(0);$('feedback').textContent='Journal cleared.'
+ }
+}
+function illustrate(){
+ let seed=45,shapes=''
+ const random=()=>((seed=seed*16807%2147483647)/2147483647)
+ function branch(x,y,a,len,n){
+  const X=x+Math.sin(a)*len,Y=y-Math.cos(a)*len
+  shapes+='<path d="M'+x+' '+y+' Q'+(x+Math.sin(a+.24)*len*.5)+' '+(y-Math.cos(a+.24)*len*.5)+' '+X+' '+Y+'" stroke="#174c41" stroke-width="'+(.65+n*n*.29)+'" fill="none" stroke-linecap="round"/>'
+  if(n>0){
+   branch(X,Y,a-.23-random()*.48,len*(.71+.14*random()),n-1)
+   branch(X,Y,a+.24+random()*.53,len*(.71+.14*random()),n-1)
+  }else{
+   const color=['#175c4b','#438770','#086151','#72ac84','#ec8a51'][Math.floor(random()*5)]
+   shapes+='<g transform="translate('+X+' '+Y+') rotate('+(a*57)+')"><path d="M0 0Q-14 -10 0 -27Q13 -13 0 0" fill="'+color+'"/><path d="M0 0L0 -19" stroke="#e5efda" stroke-width=".8"/></g>'
+   if(random()>.5)shapes+='<circle cx="'+(X+9)+'" cy="'+(Y-5)+'" r="3.6" fill="#fa8946"/>'
+  }
+ }
+ for(let i=0;i<10;i++)$('contours').innerHTML+='<path d="M'+(280+i*7)+' '+(305-i*5)+'Q370 '+(282-i*8)+' 415 '+(245-i*2)+'" fill="none" stroke="#bfdcca" opacity=".6"/>'
+ branch(211,279,-.05,68,5);branch(214,243,-1,56,4);branch(213,259,1.15,62,4)
+ $('tree').innerHTML=shapes
+}
+$('learn').open=location.hash==='#learn'
+document.querySelectorAll('a[href="#learn"]').forEach(a=>a.addEventListener('click',()=>$('learn').open=true))
+illustrate();select(today())
+</script></body></html>
